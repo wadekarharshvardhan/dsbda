@@ -1,0 +1,120 @@
+1. Theory (write this in exam)
+
+Paragraph:
+Linear Regression is a supervised machine learning algorithm used to predict a continuous value based on one or more input features. In this experiment, we use the Boston Housing dataset, which contains 506 records and 14 attributes such as crime rate, number of rooms, and tax rate. The goal is to predict house prices (target variable) using these features. The model learns a linear relationship between independent variables (features) and the dependent variable (price).
+
+Points:
+
+Dataset: 506 samples, 14 features
+Target: House price (MEDV)
+Model: Linear Regression
+Type: Supervised Learning
+Output: Continuous value
+2. Simple Python Code (with comments)
+import pandas as pd
+from sklearn.datasets import fetch_openml
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+
+# Load Boston dataset from OpenML
+data = fetch_openml(name="boston", version=1, as_frame=True)
+df = data.frame
+
+# Separate features (X) and target (y)
+X = df.drop("MEDV", axis=1)   # input variables
+y = df["MEDV"]                # output variable (price)
+
+# Split data into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+# Create Linear Regression model
+model = LinearRegression()
+
+# Train the model
+model.fit(X_train, y_train)
+
+# Predict house prices
+y_pred = model.predict(X_test)
+
+# Print first few predictions
+print(y_pred[:5])
+3. Line-by-Line Explanation (simple)
+import pandas → for handling data
+fetch_openml → loads dataset
+df = data.frame → converts to table
+X → all columns except price
+y → price column
+train_test_split → splits data (train + test)
+LinearRegression() → creates model
+fit() → trains model
+predict() → predicts output
+4. Important Definitions (very important for viva)
+
+Linear Regression:
+A method to find relationship between input variables and output using a straight-line equation.
+
+Outlier:
+A value that is very different from other values in dataset.
+
+IQR (Interquartile Range):
+IQR = Q3 − Q1
+Used to detect outliers.
+
+Outlier condition:
+
+Below: Q1 − 1.5 × IQR
+Above: Q3 + 1.5 × IQR
+
+Why remove outliers?
+They distort model accuracy.
+
+5. What Examiner Can Ask (and how you answer)
+Q1. Why use Linear Regression?
+
+Answer:
+To predict continuous values like house prices.
+
+Q2. What is X and y?
+
+Answer:
+X = input features, y = output variable.
+
+Q3. Why split data?
+
+Answer:
+To test model performance on unseen data.
+
+Q4. What does fit() do?
+
+Answer:
+It trains the model on data.
+
+Q5. What does predict() do?
+
+Answer:
+It gives predicted values.
+
+6. Changes Examiner May Ask (IMPORTANT)
+Change 1: Print accuracy (R² score)
+from sklearn.metrics import r2_score
+
+print("R2 Score:", r2_score(y_test, y_pred))
+Change 2: Remove outliers using IQR
+Q1 = df.quantile(0.25)
+Q3 = df.quantile(0.75)
+IQR = Q3 - Q1
+
+df = df[~((df < (Q1 - 1.5 * IQR)) | (df > (Q3 + 1.5 * IQR))).any(axis=1)]
+Change 3: Normalize data
+X = (X - X.min()) / (X.max() - X.min())
+Change 4: Use different test size
+train_test_split(X, y, test_size=0.3)
+Change 5: Print coefficients
+print(model.coef_)
+7. Final One-Line Explanation (use in viva)
+
+“I used linear regression to predict house prices by training the model on features and testing it on unseen data.”
+
+8. Memory Trick
+
+Load → Split → Train → Predict

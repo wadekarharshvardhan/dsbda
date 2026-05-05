@@ -1,0 +1,143 @@
+1) Naïve Bayes on Iris Dataset (Theory)
+
+Paragraph (write this in exam):
+Naïve Bayes is a probabilistic classification algorithm based on Bayes’ Theorem. It assumes that all features are conditionally independent given the class label. Despite this “naïve” assumption, it performs well for many real-world problems. In this experiment, the Iris dataset is used to train a Naïve Bayes classifier to predict the species of a flower based on features like sepal length, sepal width, petal length, and petal width.
+
+Key points:
+
+Based on Bayes’ Theorem.
+Assumes independence between features.
+Fast and works well for small datasets.
+Suitable for classification tasks.
+2) Code: Naïve Bayes + Confusion Matrix (Simple)
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.naive_bayes import GaussianNB
+from sklearn.metrics import confusion_matrix, accuracy_score, precision_score, recall_score
+
+# Load dataset
+df = pd.read_csv("iris.csv")
+
+# Separate features (X) and target (y)
+X = df.drop("species", axis=1)   # all columns except species
+y = df["species"]                # target column
+
+# Split data into training and testing (70% train, 30% test)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3)
+
+# Create model
+model = GaussianNB()
+
+# Train model
+model.fit(X_train, y_train)
+
+# Predict on test data
+y_pred = model.predict(X_test)
+
+# Confusion matrix
+cm = confusion_matrix(y_test, y_pred)
+print("Confusion Matrix:\n", cm)
+
+# Metrics
+accuracy = accuracy_score(y_test, y_pred)
+precision = precision_score(y_test, y_pred, average='macro')
+recall = recall_score(y_test, y_pred, average='macro')
+error_rate = 1 - accuracy
+
+print("Accuracy:", accuracy)
+print("Error Rate:", error_rate)
+print("Precision:", precision)
+print("Recall:", recall)
+3) Line-by-Line Explanation
+import pandas as pd
+Used to handle dataset.
+train_test_split
+Splits data into training and testing sets.
+GaussianNB
+Naïve Bayes model for continuous data.
+confusion_matrix
+Shows prediction vs actual.
+accuracy_score, precision_score, recall_score
+Used to evaluate model.
+df = pd.read_csv("iris.csv")
+Loads dataset.
+X = df.drop("species", axis=1)
+Features (inputs).
+y = df["species"]
+Target/output.
+train_test_split(...)
+Splits data for training and testing.
+model = GaussianNB()
+Creates model.
+model.fit(X_train, y_train)
+Trains model.
+y_pred = model.predict(X_test)
+Makes predictions.
+confusion_matrix(y_test, y_pred)
+Creates confusion matrix.
+4) Confusion Matrix Terms
+
+For binary classification:
+
+TP (True Positive): correct positive prediction
+TN (True Negative): correct negative prediction
+FP (False Positive): wrong positive prediction
+FN (False Negative): wrong negative prediction
+
+Formulas:
+
+Accuracy = (TP + TN) / Total
+Error Rate = 1 − Accuracy
+Precision = TP / (TP + FP)
+Recall = TP / (TP + FN)
+
+For Iris (multi-class), we use macro average.
+
+5) IQR and Outliers (Important Theory)
+
+Outlier:
+A data point that is very far from other values.
+
+IQR (Interquartile Range):
+
+Q1 = 25th percentile
+Q3 = 75th percentile
+IQR = Q3 − Q1
+
+Outlier condition:
+
+Lower = Q1 − 1.5 × IQR
+Upper = Q3 + 1.5 × IQR
+
+Values outside this range are outliers.
+
+6) Possible Examiner Modifications + Easy Answers
+1. Change train-test ratio
+train_test_split(X, y, test_size=0.2)
+
+Explain: “80% training, 20% testing”
+
+2. Use different Naïve Bayes
+from sklearn.naive_bayes import MultinomialNB
+model = MultinomialNB()
+
+Explain: “Used for discrete/count data”
+
+3. Print predictions
+print(y_pred)
+4. Add F1 Score
+from sklearn.metrics import f1_score
+print("F1 Score:", f1_score(y_test, y_pred, average='macro'))
+5. Normalize data before training
+from sklearn.preprocessing import MinMaxScaler
+scaler = MinMaxScaler()
+X = scaler.fit_transform(X)
+6. Show confusion matrix clearly
+print(pd.crosstab(y_test, y_pred))
+7) Perfect Viva Answer (Say this)
+
+“Naïve Bayes is a probabilistic classifier based on Bayes’ theorem with an assumption of feature independence. I trained the model using the Iris dataset, split into training and testing data. Then I evaluated performance using confusion matrix, accuracy, precision, and recall.”
+
+8) Final Memory Line
+
+Naïve Bayes → Train → Predict → Confusion Matrix → Metrics

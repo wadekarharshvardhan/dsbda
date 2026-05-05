@@ -1,0 +1,90 @@
+Complete Program (with comments)
+
+import pandas as pd
+from sklearn.preprocessing import LabelEncoder
+
+# 1. Load dataset into pandas DataFrame
+df = pd.read_csv("data.csv")
+
+# 2. Data Pre-processing: basic inspection
+print(df.head())              # shows first 5 rows to understand structure
+print(df.isnull().sum())      # checks missing values column-wise
+print(df.describe())          # summary statistics for numeric columns
+print(df.info())              # data types and non-null counts
+print(df.shape)               # dimensions (rows, columns)
+
+# 3. Handle missing values (use mean for numeric columns)
+df.fillna(df.mean(numeric_only=True), inplace=True)
+
+# 4. Data Formatting and Normalization
+# Normalize all numeric columns using Min-Max scaling
+for col in df.select_dtypes(include=['int64', 'float64']):
+    df[col] = (df[col] - df[col].min()) / (df[col].max() - df[col].min())
+
+# 5. Convert categorical variables to numerical (Label Encoding)
+le = LabelEncoder()
+for col in df.select_dtypes(include=['object']):
+    df[col] = le.fit_transform(df[col])
+
+# Final processed data
+print(df.head())
+
+
+
+Theory Explanation (Paragraph)
+
+In this experiment, the dataset is first loaded into a pandas DataFrame using the read_csv() function so that it can be processed in Python. Data pre-processing is then performed to understand the dataset. Functions like head() are used to preview the data, isnull() is used to identify missing values, describe() provides statistical information such as mean and standard deviation, and info() shows the structure and data types of variables. The shape attribute is used to determine the number of rows and columns.
+
+After understanding the data, missing values are handled by replacing them with the mean of the respective columns. This ensures that incomplete data does not affect analysis. Data formatting is then performed by checking data types and ensuring variables are in appropriate formats such as integer, float, or object. Numerical data is normalized using Min-Max scaling to bring all values into a common range between 0 and 1, which improves comparability and model performance. Finally, categorical variables such as text values are converted into numerical form using label encoding, as machine learning algorithms require numerical input.
+
+Key Points (Write in Exam)
+The dataset is loaded using pandas read_csv() function.
+Data is inspected using head(), isnull(), describe(), info(), and shape.
+Missing values are handled using mean imputation.
+Variables are categorized as numerical (int, float) and categorical (object).
+Data normalization is applied using Min-Max scaling to bring values between 0 and 1.
+Categorical variables are converted into numerical form using Label Encoding.
+Data preprocessing improves data quality and ensures accurate analysis.
+Important Viva Questions and Answers
+
+1. What is data preprocessing?
+Data preprocessing is the process of cleaning and preparing raw data for analysis.
+
+2. Why do we check missing values?
+Missing values can affect accuracy, so they must be handled properly.
+
+3. What is normalization?
+Normalization is scaling data to a fixed range, usually 0 to 1.
+
+4. Why is normalization required?
+It ensures all features are on the same scale and improves model performance.
+
+5. What are types of variables?
+Numerical (integer, float) and categorical (text/object).
+
+6. Why convert categorical data into numerical?
+Because machine learning models require numerical input.
+
+7. What is Label Encoding?
+It converts categorical values into numeric labels.
+
+If Examiner Asks for Changes
+
+1. Use median instead of mean
+
+df.fillna(df.median(numeric_only=True), inplace=True)
+
+2. Drop missing values
+
+df.dropna(inplace=True)
+
+3. Convert data type
+
+df['Age'] = df['Age'].astype(int)
+
+4. Use One-Hot Encoding instead
+
+df = pd.get_dummies(df)
+Final One-Line Explanation (for viva)
+
+The program loads the dataset, checks and cleans missing values, analyzes structure, normalizes numerical data, and converts categorical data into numerical form for proper analysis.

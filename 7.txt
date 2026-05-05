@@ -1,0 +1,126 @@
+1) THEORY (write this in exam)
+Document Preprocessing (Paragraph)
+
+Document preprocessing is the process of cleaning and preparing text data so that it can be analyzed or used in machine learning models. Raw text contains noise such as punctuation, stop words, and different word forms. Techniques like tokenization, POS tagging, stop word removal, stemming, and lemmatization are applied to convert text into a structured and meaningful format.
+
+Steps (Points)
+Tokenization: Splitting text into words (tokens).
+POS Tagging: Assigning grammatical tags (noun, verb, etc.).
+Stop Words Removal: Removing common words like “is”, “the”.
+Stemming: Reducing words to root form (playing → play).
+Lemmatization: Converting words to meaningful base form (better than stemming).
+TF-IDF (Paragraph)
+
+TF-IDF (Term Frequency–Inverse Document Frequency) is used to represent text numerically. It measures how important a word is in a document relative to a collection of documents. Words that appear frequently in a document but rarely in others get higher importance.
+
+2) SIMPLE CODE (WRITE THIS)
+# Import libraries
+import nltk
+from nltk.tokenize import word_tokenize
+from nltk.corpus import stopwords
+from nltk.stem import PorterStemmer, WordNetLemmatizer
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+# Download required data (run once)
+nltk.download('punkt')
+nltk.download('stopwords')
+nltk.download('wordnet')
+nltk.download('averaged_perceptron_tagger')
+
+# Sample document
+text = "Students are studying Data Science and learning new techniques."
+
+# 1. Tokenization
+tokens = word_tokenize(text)
+print("Tokens:", tokens)
+
+# 2. POS Tagging
+pos_tags = nltk.pos_tag(tokens)
+print("POS Tags:", pos_tags)
+
+# 3. Stop Words Removal
+stop_words = set(stopwords.words('english'))
+filtered = [word for word in tokens if word.lower() not in stop_words]
+print("After Stopword Removal:", filtered)
+
+# 4. Stemming
+ps = PorterStemmer()
+stemmed = [ps.stem(word) for word in filtered]
+print("Stemmed Words:", stemmed)
+
+# 5. Lemmatization
+lemmatizer = WordNetLemmatizer()
+lemmatized = [lemmatizer.lemmatize(word) for word in filtered]
+print("Lemmatized Words:", lemmatized)
+
+# 6. TF-IDF Representation
+documents = [text]
+vectorizer = TfidfVectorizer()
+tfidf = vectorizer.fit_transform(documents)
+
+print("TF-IDF Matrix:", tfidf.toarray())
+print("Feature Names:", vectorizer.get_feature_names_out())
+3) LINE-BY-LINE EXPLANATION
+import nltk → library for NLP tasks
+word_tokenize() → splits sentence into words
+pos_tag() → gives grammatical role of each word
+stopwords.words() → list of common words to remove
+list comprehension → filters words
+PorterStemmer() → reduces words to root
+WordNetLemmatizer() → gives meaningful base word
+TfidfVectorizer() → converts text into numeric matrix
+4) DEFINITIONS (VERY IMPORTANT FOR VIVA)
+Outlier
+
+An outlier is a data point that is significantly different from other values.
+
+IQR (Interquartile Range)
+
+IQR = Q3 − Q1
+Used to detect outliers.
+
+Formula:
+Lower bound = Q1 − 1.5 × IQR
+Upper bound = Q3 + 1.5 × IQR
+
+Values outside this range are outliers.
+
+Term Frequency (TF)
+
+Number of times a word appears in a document.
+
+Inverse Document Frequency (IDF)
+
+Measures how rare a word is across documents.
+
+5) WHAT EXAMINER CAN ASK (WITH ANSWERS + CODE)
+Q1. Remove punctuation also
+import string
+tokens = [word for word in tokens if word not in string.punctuation]
+Q2. Use multiple documents in TF-IDF
+docs = [
+    "Data science is useful",
+    "Machine learning is part of data science"
+]
+
+vectorizer = TfidfVectorizer()
+tfidf = vectorizer.fit_transform(docs)
+Q3. Convert to lowercase
+text = text.lower()
+Q4. Use n-grams
+vectorizer = TfidfVectorizer(ngram_range=(1,2))
+Q5. Difference between stemming and lemmatization
+
+Answer:
+
+Stemming → cuts word (not always meaningful)
+Lemmatization → meaningful base word
+6) PERFECT VIVA ANSWER
+
+If asked “Explain your code”:
+
+“I first tokenize the text into words, then perform POS tagging to identify grammatical roles. I remove stop words to eliminate unnecessary words. Then I apply stemming and lemmatization to reduce words to their base form. Finally, I use TF-IDF to convert text into numerical representation for analysis.”
+
+7) QUICK MEMORY FLOW
+
+Tokenize → POS → Remove Stopwords → Stem → Lemmatize → TF-IDF

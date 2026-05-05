@@ -1,0 +1,109 @@
+1) Theory (write this in exam)
+
+Paragraph:
+The Titanic dataset available in Seaborn contains information about passengers such as age, sex, class, fare, and survival status. By visualizing this data, we can identify patterns and relationships, such as how survival varies with gender or passenger class, and how ticket fare is distributed among passengers.
+
+Points:
+
+The dataset has 891 rows and multiple features (age, sex, class, fare, survived, etc.).
+Data visualization helps in understanding trends and patterns.
+Seaborn is used for statistical visualization.
+A histogram is used to understand how a numeric variable (fare) is distributed.
+2) Simple Code (offline, with comments)
+import seaborn as sns          # for dataset and plotting
+import matplotlib.pyplot as plt  # for showing plots
+
+# Load the inbuilt Titanic dataset (works without internet if seaborn is installed)
+df = sns.load_dataset("titanic")
+
+# Display first few rows to understand data
+print(df.head())
+
+# Check basic information about dataset
+print(df.info())
+
+# Plot histogram of 'fare' (ticket price)
+plt.hist(df['fare'].dropna(), bins=20)  # dropna() removes missing values
+
+# Add labels and title
+plt.xlabel("Fare")
+plt.ylabel("Number of Passengers")
+plt.title("Distribution of Ticket Fare")
+
+# Show the plot
+plt.show()
+3) Line-by-Line Explanation (say this in viva)
+import seaborn as sns
+Imports Seaborn library which contains dataset and plotting functions.
+import matplotlib.pyplot as plt
+Used to display graphs.
+df = sns.load_dataset("titanic")
+Loads the Titanic dataset into a DataFrame.
+df.head()
+Shows first 5 rows to understand structure.
+df.info()
+Shows columns, data types, and missing values.
+df['fare']
+Selects the fare column.
+dropna()
+Removes missing values so plotting works properly.
+plt.hist(..., bins=20)
+Creates histogram with 20 groups (bins).
+xlabel(), ylabel(), title()
+Adds labels and title to graph.
+plt.show()
+Displays the graph.
+4) What is Histogram (small definition)
+
+A histogram is a graph that shows how values of a numerical variable are distributed by grouping them into ranges.
+
+5) Patterns You Can Say (very important)
+
+If examiner asks “what did you observe?”:
+
+Most passengers paid low fare.
+Few passengers paid very high fare.
+Data is right-skewed (tail on right side).
+6) Possible Questions Examiner Can Ask
+Q1: Why dropna()?
+
+Answer:
+To remove missing values so the plot is accurate and error-free.
+
+Q2: What is bins?
+
+Answer:
+Bins divide data into intervals for histogram.
+
+Q3: Why histogram?
+
+Answer:
+To understand distribution of numerical data.
+
+Q4: What type of variable is fare?
+
+Answer:
+Numerical (continuous variable).
+
+7) Common Changes Examiner May Ask
+Change 1: Increase number of bins
+plt.hist(df['fare'].dropna(), bins=30)
+plt.show()
+
+Explanation: More bins = more detailed view
+
+Change 2: Use Seaborn instead of matplotlib
+sns.histplot(df['fare'], bins=20)
+plt.show()
+Change 3: Plot only for survived passengers
+sns.histplot(df[df['survived'] == 1]['fare'], bins=20)
+plt.show()
+Change 4: Compare male vs female fare
+sns.histplot(data=df, x='fare', hue='sex', bins=20)
+plt.show()
+Change 5: Check distribution using boxplot
+sns.boxplot(x=df['fare'])
+plt.show()
+8) One-Line Viva Summary (very important)
+
+“I used Seaborn to load the Titanic dataset and plotted a histogram to understand how ticket fares are distributed among passengers.”

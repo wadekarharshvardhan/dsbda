@@ -1,0 +1,119 @@
+1) Code (works without internet)
+# Import required libraries
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_iris
+
+# 1. Load Iris dataset from sklearn (offline)
+iris = load_iris()
+
+# Create DataFrame using data and feature names
+df = pd.DataFrame(iris.data, columns=iris.feature_names)
+
+# Add target (species) column
+df['species'] = iris.target
+
+# Map numeric target to names (0,1,2 -> setosa, versicolor, virginica)
+df['species'] = df['species'].map({0: 'setosa', 1: 'versicolor', 2: 'virginica'})
+
+# Preview data
+print(df.head())
+
+# Basic info
+print(df.info())
+print(df.describe())
+print(df.shape)
+
+# 2. Histograms for each numeric feature
+df.hist(figsize=(8, 6))
+plt.tight_layout()
+plt.show()
+
+# 3. Boxplots for each numeric feature
+for col in df.select_dtypes(include=['float64']).columns:
+    plt.figure()
+    df.boxplot(column=col)
+    plt.title(col)
+    plt.show()
+
+# 4. Identify outliers using IQR for each numeric column
+for col in df.select_dtypes(include=['float64']).columns:
+    Q1 = df[col].quantile(0.25)
+    Q3 = df[col].quantile(0.75)
+    IQR = Q3 - Q1
+    lower = Q1 - 1.5 * IQR
+    upper = Q3 + 1.5 * IQR
+    outliers = df[(df[col] < lower) | (df[col] > upper)]
+    print(f"\nOutliers in {col}:")
+    print(outliers[[col]])
+2) Line-by-line explanation (simple)
+import pandas as pd
+Imports pandas to handle tabular data.
+import matplotlib.pyplot as plt
+Used for plotting graphs.
+from sklearn.datasets import load_iris
+Loads Iris dataset locally (no internet needed).
+iris = load_iris()
+Loads dataset into a variable.
+pd.DataFrame(iris.data, columns=iris.feature_names)
+Converts dataset into table format with column names.
+df['species'] = iris.target
+Adds target column (numeric labels).
+.map({...})
+Converts numbers to actual flower names.
+df.head()
+Shows first rows.
+df.info()
+Shows data types and structure.
+df.describe()
+Shows statistics like mean, min, max.
+df.shape
+Gives number of rows and columns.
+df.hist()
+Creates histogram for all numeric columns.
+df.boxplot()
+Creates boxplot to detect spread and outliers.
+IQR code
+Detects outliers using range method.
+3) Theory answer (write in exam)
+
+The Iris dataset contains four numerical features: sepal length, sepal width, petal length, and petal width. These are continuous variables. The target variable species is categorical (nominal) with three classes: setosa, versicolor, and virginica.
+
+Histograms are used to visualize the distribution of each feature. They show how values are spread and whether the data is normal or skewed. Boxplots are used to identify the spread of data and detect outliers.
+
+Outliers are detected using the IQR (Interquartile Range) method. Values outside the range (Q1 − 1.5×IQR to Q3 + 1.5×IQR) are considered outliers.
+
+4) Inference (write as paragraph)
+
+From the histograms, most features show a clear distribution pattern, especially petal length and petal width, which help distinguish species. Boxplots indicate that some features may contain outliers, particularly in sepal width. Overall, petal-related features provide better separation between classes compared to sepal features.
+
+5) Short answers (2–3 lines for viva)
+
+What is histogram?
+A histogram shows the distribution of numerical data using bars. It helps understand frequency and spread of values.
+
+What is boxplot?
+A boxplot shows median, quartiles, and outliers in the data. It is useful for detecting extreme values.
+
+What is outlier?
+An outlier is a value that is very different from other values in the dataset. It can affect analysis results.
+
+What is IQR?
+IQR is the difference between Q3 and Q1. It is used to detect outliers.
+
+6) What examiner can ask to change + answers
+Change 1: Plot histogram of only one column
+df['sepal length (cm)'].hist()
+plt.show()
+Change 2: Boxplot for all features together
+df.boxplot()
+plt.show()
+Change 3: Group by species
+print(df.groupby('species').mean())
+Change 4: Remove outliers
+df = df[(df[col] >= lower) & (df[col] <= upper)]
+Change 5: Show correlation
+print(df.corr(numeric_only=True))
+7) Final quick viva line
+
+“I loaded the Iris dataset, identified numerical and categorical features, visualized distributions using histograms and boxplots, and detected outliers using the IQR method.”

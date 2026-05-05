@@ -1,0 +1,110 @@
+✅ CODE (with comments, easy to write in exam)
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Load inbuilt Titanic dataset (comes with seaborn, no internet needed)
+df = sns.load_dataset("titanic")
+
+# Display first rows to understand data
+print(df.head())
+
+# Check basic info
+print(df.info())
+
+# Select only required columns and drop missing values
+df = df[['sex', 'age', 'survived']].dropna()
+
+# Create box plot
+plt.figure(figsize=(8,6))
+sns.boxplot(x='sex', y='age', hue='survived', data=df)
+
+# Add title and labels
+plt.title("Age Distribution by Gender and Survival")
+plt.xlabel("Gender")
+plt.ylabel("Age")
+
+# Show plot
+plt.show()
+🧠 EXPLAIN EACH LINE (VERY IMPORTANT FOR VIVA)
+import pandas as pd
+→ used for handling dataset in table form
+import seaborn as sns
+→ used for visualization (plots)
+import matplotlib.pyplot as plt
+→ helps in displaying graphs
+df = sns.load_dataset("titanic")
+→ loads Titanic dataset (already available in seaborn)
+df.head()
+→ shows first few rows
+df.info()
+→ shows structure and data types
+df[['sex','age','survived']]
+→ selects only required columns
+.dropna()
+→ removes rows with missing values
+sns.boxplot(...)
+→ creates box plot
+x='sex' → male/female
+y='age' → age distribution
+hue='survived' → survival comparison
+plt.title(), xlabel(), ylabel()
+→ adds labels
+plt.show()
+→ displays the graph
+📊 WHAT IS A BOX PLOT (SHORT DEFINITION)
+
+A box plot shows:
+
+Minimum value
+Maximum value
+Median
+Quartiles
+Outliers
+📝 OBSERVATIONS (WRITE THIS IN EXAM)
+Paragraph:
+
+The box plot shows the distribution of age for male and female passengers along with their survival status. It can be observed that female passengers had a higher survival rate compared to male passengers. The median age of survivors appears lower, indicating that younger individuals had better chances of survival. There are also some outliers in age, representing very young or very old passengers. Overall, gender and age both influence survival probability.
+
+Points:
+Females survived more than males
+Younger passengers had higher survival chances
+Age distribution varies between survivors and non-survivors
+Presence of outliers in age data
+Median age differs across groups
+🎤 VIVA QUESTIONS + ANSWERS
+Q1. Why use box plot?
+
+Answer:
+To visualize distribution, spread, and outliers of data.
+
+Q2. What is hue in seaborn?
+
+Answer:
+It is used to divide data into categories using different colors.
+
+Q3. Why remove missing values?
+
+Answer:
+Because missing values can affect visualization and analysis.
+
+Q4. What does median represent?
+
+Answer:
+The middle value of the dataset.
+
+🔧 CHANGES EXAMINER MAY ASK (WITH EASY CODE)
+✔ 1. Plot without survival
+sns.boxplot(x='sex', y='age', data=df)
+✔ 2. Use another column (like class)
+sns.boxplot(x='class', y='age', data=df)
+✔ 3. Show histogram instead
+sns.histplot(df['age'])
+✔ 4. Fill missing values instead of dropping
+df['age'].fillna(df['age'].mean(), inplace=True)
+✔ 5. Plot only for males
+df_male = df[df['sex'] == 'male']
+sns.boxplot(y='age', data=df_male)
+🧠 SUPER SHORT EXPLANATION (IF THEY ASK QUICKLY)
+
+“I used seaborn to load Titanic dataset, selected age and gender columns, removed missing values, and plotted a box plot to analyze age distribution with respect to gender and survival.”

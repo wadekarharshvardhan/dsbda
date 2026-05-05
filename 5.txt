@@ -1,0 +1,141 @@
+1) Logistic Regression – Concept (write in theory)
+
+Logistic Regression is a supervised classification algorithm used to predict a binary outcome (0 or 1). It models the probability of a class using a sigmoid (logistic) function, which converts any real value into a value between 0 and 1.
+
+Output is a probability.
+A threshold (usually 0.5) is used to convert probability into class labels.
+Common use: predicting whether a user will purchase (1) or not (0).
+2) Steps We Perform
+Load dataset
+Select features (Age, EstimatedSalary) and target (Purchased)
+Split data into training and testing sets
+Scale features (important for distance-based learning)
+Train Logistic Regression model
+Predict on test data
+Evaluate using Confusion Matrix and metrics
+3) Easy Python Code (with comments)
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import confusion_matrix, accuracy_score
+
+# Load dataset
+df = pd.read_csv("Social_Network_Ads.csv")
+
+# Select features (independent variables) and target (dependent variable)
+X = df[['Age', 'EstimatedSalary']]
+y = df['Purchased']
+
+# Split data into training and testing (80% train, 20% test)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+# Feature scaling (important for logistic regression)
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+# Create model
+model = LogisticRegression()
+
+# Train model
+model.fit(X_train, y_train)
+
+# Predict on test data
+y_pred = model.predict(X_test)
+
+# Confusion matrix
+cm = confusion_matrix(y_test, y_pred)
+print("Confusion Matrix:\n", cm)
+
+# Accuracy
+print("Accuracy:", accuracy_score(y_test, y_pred))
+4) Line-by-Line Explanation (simple)
+pd.read_csv() → loads dataset
+X → input features (Age, Salary)
+y → output (Purchased)
+train_test_split() → splits data into train and test
+StandardScaler() → scales data to same range
+LogisticRegression() → creates model
+fit() → trains model
+predict() → predicts output
+confusion_matrix() → compares actual vs predicted
+accuracy_score() → calculates accuracy
+5) Confusion Matrix Concepts (VERY IMPORTANT)
+
+A confusion matrix looks like:
+
+	Predicted 1	Predicted 0
+Actual 1	TP	FN
+Actual 0	FP	TN
+
+Definitions:
+
+TP (True Positive): correctly predicted positive
+TN (True Negative): correctly predicted negative
+FP (False Positive): predicted positive but actually negative
+FN (False Negative): predicted negative but actually positive
+6) Metrics (formulas)
+Accuracy = (TP + TN) / Total
+Error Rate = (FP + FN) / Total
+Precision = TP / (TP + FP)
+Recall = TP / (TP + FN)
+7) Code to Calculate Metrics
+# Extract values
+TN, FP, FN, TP = cm.ravel()
+
+accuracy = (TP + TN) / (TP + TN + FP + FN)
+error_rate = (FP + FN) / (TP + TN + FP + FN)
+precision = TP / (TP + FP)
+recall = TP / (TP + FN)
+
+print("TP:", TP, "FP:", FP, "TN:", TN, "FN:", FN)
+print("Accuracy:", accuracy)
+print("Error Rate:", error_rate)
+print("Precision:", precision)
+print("Recall:", recall)
+8) Outliers and IQR (theory)
+
+Outliers are extreme values that differ significantly from other data points.
+
+IQR (Interquartile Range) Method:
+
+Q1 = 25th percentile
+Q3 = 75th percentile
+IQR = Q3 - Q1
+
+Outliers are values:
+
+less than Q1 − 1.5 × IQR
+greater than Q3 + 1.5 × IQR
+
+Why remove outliers:
+
+They distort results
+Reduce model accuracy
+9) Viva Explanation (say this)
+
+“I used logistic regression for classification. I split the dataset into training and testing sets, scaled the features, trained the model, and predicted outcomes. Then I evaluated performance using confusion matrix and calculated accuracy, precision, recall, and error rate.”
+
+10) What Examiner Can Ask You to Change
+Change 1: Use different features
+X = df[['Age']]   # only one feature
+Change 2: Change test size
+train_test_split(X, y, test_size=0.3)
+Change 3: Remove scaling
+
+Just remove scaler lines
+
+Change 4: Use different threshold
+y_prob = model.predict_proba(X_test)[:,1]
+y_pred = (y_prob > 0.6).astype(int)
+Change 5: Print classification report
+from sklearn.metrics import classification_report
+print(classification_report(y_test, y_pred))
+11) Quick Memory Summary
+Logistic regression → classification
+Confusion matrix → TP, FP, TN, FN
+Accuracy → correctness
+Precision → correct positives
+Recall → actual positives found
+IQR → detects outliers

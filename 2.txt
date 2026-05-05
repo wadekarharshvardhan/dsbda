@@ -1,0 +1,145 @@
+import pandas as pd
+import numpy as np
+
+# ---------------------------
+# Create "Academic performance" dataset
+# ---------------------------
+data = {
+    "Name": ["A", "B", "C", "D", "E", "F"],
+    "Marks": [85, 90, np.nan, 40, 1000, 75],   # 1000 is an outlier, one missing value
+    "Attendance": [90, 95, 80, np.nan, 85, 88],# one missing value
+    "StudyHours": [2, 3, 4, 1, 10, 2],          # 10 is relatively high
+    "Grade": ["A", "A", "B", "C", "A", "B"]     # categorical
+}
+
+df = pd.DataFrame(data)
+
+print("Original Data:\n", df)
+
+# ---------------------------
+# 1. Missing values & inconsistencies
+# ---------------------------
+
+# Check missing values column-wise
+print("\nMissing values:\n", df.isnull().sum())
+
+# Basic stats (for numeric columns)
+print("\nStatistics:\n", df.describe())
+
+# Fill missing numeric values with mean
+df["Marks"].fillna(df["Marks"].mean(), inplace=True)
+df["Attendance"].fillna(df["Attendance"].mean(), inplace=True)
+
+# ---------------------------
+# 2. Detect & handle outliers using IQR
+# ---------------------------
+
+# Calculate Q1 (25%) and Q3 (75%) for Marks
+Q1 = df["Marks"].quantile(0.25)
+Q3 = df["Marks"].quantile(0.75)
+
+# Interquartile Range
+IQR = Q3 - Q1
+
+# Define lower and upper bounds
+lower = Q1 - 1.5 * IQR
+upper = Q3 + 1.5 * IQR
+
+# Keep only rows within bounds (remove outliers)
+df = df[(df["Marks"] >= lower) & (df["Marks"] <= upper)]
+
+# ---------------------------
+# 3. Data transformation
+# ---------------------------
+
+# Apply log transformation to reduce skewness
+df["Marks_log"] = np.log(df["Marks"])
+
+print("\nProcessed Data:\n", df)
+2) Theory (Paragraph Form)
+
+An academic performance dataset is created and loaded into a pandas DataFrame. Data preprocessing is performed by identifying missing values using the isnull() function and understanding the distribution of data using describe(). Missing values are handled by replacing them with the mean of the respective columns. Numeric variables are then scanned for outliers using the Interquartile Range (IQR) method, and extreme values are removed. Finally, a data transformation (log transformation) is applied to reduce skewness and bring the data closer to a normal distribution, improving analysis and model performance.
+
+3) Theory (Points)
+Dataset created using pandas DataFrame
+Missing values checked using isnull()
+Statistical summary obtained using describe()
+Missing values replaced using mean
+Outliers detected using IQR method
+Outliers removed based on lower and upper bounds
+Log transformation applied to reduce skewness
+4) Definitions (Important for Viva)
+Outlier
+
+An outlier is a data value that is significantly different from other values in the dataset.
+
+IQR (Interquartile Range)
+
+IQR = Q3 − Q1
+
+Q1 = 25th percentile
+Q3 = 75th percentile
+
+Outliers are values:
+
+less than (Q1 − 1.5 × IQR)
+greater than (Q3 + 1.5 × IQR)
+Missing Values
+
+Data points that are not present (NaN).
+
+Data Transformation
+
+Changing data format or scale to improve analysis. Example: log transformation.
+
+Log Transformation
+
+Used to reduce skewness and handle large values.
+
+5) Line-by-Line Explanation (Simple)
+import pandas as pd → load pandas library
+import numpy as np → for NaN and log
+data = {...} → create dataset
+pd.DataFrame(data) → convert into table
+isnull().sum() → count missing values
+describe() → summary statistics
+fillna(mean) → replace missing values
+quantile(0.25) → find Q1
+quantile(0.75) → find Q3
+IQR = Q3 - Q1 → spread of middle data
+lower/upper → limits for outliers
+filtering → remove outliers
+np.log() → apply log transformation
+6) What Examiner Can Ask (and Answers)
+Q1. Why use mean for missing values?
+
+Answer: It maintains data size and provides a reasonable estimate.
+
+Q2. Why remove outliers?
+
+Answer: Outliers distort analysis and reduce accuracy.
+
+Q3. Why log transformation?
+
+Answer: To reduce skewness and handle large values.
+
+Q4. What is IQR?
+
+Answer: Difference between Q3 and Q1 used to detect outliers.
+
+7) Common Modifications Examiner May Ask
+Change 1: Use Median instead of Mean
+df["Marks"].fillna(df["Marks"].median(), inplace=True)
+
+Reason: Median is better when outliers exist.
+
+Change 2: Do not remove outliers, cap them
+df["Marks"] = np.where(df["Marks"] > upper, upper, df["Marks"])
+df["Marks"] = np.where(df["Marks"] < lower, lower, df["Marks"])
+Change 3: Use normalization instead of log
+df["Marks_norm"] = (df["Marks"] - df["Marks"].min()) / (df["Marks"].max() - df["Marks"].min())
+Change 4: Drop missing values instead of filling
+df.dropna(inplace=True)
+8) One-Line Viva Summary
+
+“I created a dataset, handled missing values using mean, detected and removed outliers using IQR, and applied log transformation to reduce skewness.”

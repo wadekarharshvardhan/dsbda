@@ -1,0 +1,123 @@
+Code (simple and clear)
+import pandas as pd
+
+# Load dataset (example: has columns like AgeGroup, Income)
+df = pd.read_csv("data.csv")
+
+# Display first few rows
+print(df.head())
+
+# Group by a categorical column (e.g., AgeGroup) and compute stats on Income
+grouped = df.groupby("AgeGroup")["Income"]
+
+# Calculate summary statistics
+result = grouped.agg(["mean", "median", "min", "max", "std"])
+
+print("\nSummary statistics grouped by AgeGroup:\n", result)
+
+# Create a list of numeric values (Income) for each category
+income_lists = df.groupby("AgeGroup")["Income"].apply(list)
+
+print("\nIncome values for each AgeGroup:\n", income_lists)
+What to write in theory (paragraph)
+
+In this task, the dataset is grouped based on a categorical variable such as AgeGroup. Then, summary statistics like mean, median, minimum, maximum, and standard deviation are calculated for a numerical variable such as Income. Grouping helps in understanding how numerical values vary across different categories. Additionally, a list of numerical values is created for each category to analyze distribution within groups.
+
+Explanation (point-wise)
+groupby("AgeGroup") → splits data into groups
+["Income"] → selects numeric column
+agg() → calculates statistics
+apply(list) → converts grouped values into lists
+Line-by-line explanation
+pd.read_csv() → loads dataset
+df.groupby("AgeGroup") → groups rows by category
+["Income"] → selects column for analysis
+.agg([...]) → computes mean, median, min, max, std
+.apply(list) → creates list of values per category
+2) Iris Dataset Statistics
+Code
+import pandas as pd
+
+# Load iris dataset
+df = pd.read_csv("iris.csv")
+
+# Filter each species
+setosa = df[df["species"] == "Iris-setosa"]
+versicolor = df[df["species"] == "Iris-versicolor"]
+virginica = df[df["species"] == "Iris-virginica"]
+
+# Function to display stats
+def stats(name, data):
+    print(f"\nStatistics for {name}:")
+    print("Mean:\n", data.mean(numeric_only=True))
+    print("Std:\n", data.std(numeric_only=True))
+    print("Percentiles:\n", data.quantile([0.25, 0.5, 0.75]))
+
+# Call function for each species
+stats("Iris-setosa", setosa)
+stats("Iris-versicolor", versicolor)
+stats("Iris-virginica", virginica)
+Theory (paragraph)
+
+The Iris dataset is divided into three species: Iris-setosa, Iris-versicolor, and Iris-virginica. For each species, statistical measures such as mean, standard deviation, and percentiles are calculated. These statistics help in understanding the distribution and variation of features like sepal length and petal width across species.
+
+Explanation (point-wise)
+Filtering → separates species
+mean() → average
+std() → variation
+quantile() → percentiles
+Important Concepts (must know)
+Mean
+
+Average value of data.
+
+Median
+
+Middle value when sorted.
+
+Standard Deviation
+
+Measures spread of data.
+
+Percentiles
+
+25%, 50%, 75% positions in data.
+
+IQR and Outliers (VERY IMPORTANT)
+IQR (Interquartile Range)
+IQR=Q3−Q1
+Q1 = 25th percentile
+Q3 = 75th percentile
+Outlier condition
+Lower=Q1−1.5×IQR
+Upper=Q3+1.5×IQR
+
+Values outside this range are outliers.
+
+Viva lines (say this)
+“Grouping helps compare data across categories.”
+“Mean shows central value, standard deviation shows spread.”
+“IQR is used to detect outliers.”
+“Percentiles divide data into equal parts.”
+What examiner can ask to modify
+1. Change grouping column
+df.groupby("Gender")["Income"].mean()
+2. Use multiple columns
+df.groupby("AgeGroup")[["Income", "Score"]].mean()
+3. Find only median
+df.groupby("AgeGroup")["Income"].median()
+4. Detect outliers
+Q1 = df["Income"].quantile(0.25)
+Q3 = df["Income"].quantile(0.75)
+IQR = Q3 - Q1
+
+outliers = df[(df["Income"] < Q1 - 1.5*IQR) | (df["Income"] > Q3 + 1.5*IQR)]
+print(outliers)
+5. Remove outliers
+df = df[(df["Income"] >= Q1 - 1.5*IQR) & (df["Income"] <= Q3 + 1.5*IQR)]
+Final memory shortcut
+
+Group → Analyze → Compare
+Mean → Center
+Std → Spread
+IQR → Outliers
